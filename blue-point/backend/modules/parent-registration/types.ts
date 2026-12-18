@@ -12,6 +12,25 @@ export type Step2Body = {
   relation: string;
 };
 
+export type MedicationInput = {
+  medicine_name: string;
+  dosage?: string;
+};
+
+export type Step3Body = {
+  step: 3;
+  illnesses: string[];
+  medications: MedicationInput[];
+};
+
+export type Step4Body = {
+  step: 4;
+  share_medicine_status: boolean;
+  share_mood_checkin: boolean;
+  share_location_sos: boolean;
+  dpdp_consent: boolean;
+};
+
 export const ALLOWED_AGE_GROUPS = [
   "50-60 Years",
   "60-70 Years",
