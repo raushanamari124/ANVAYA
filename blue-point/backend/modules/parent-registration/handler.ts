@@ -25,8 +25,14 @@ export async function handleParentRegister(req: Request) {
       default:
         return NextResponse.json({ error: "Invalid step" }, { status: 400 });
     }
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Server error";
+  } catch (err: any) {
+    console.error("[Parent Register Error]", err);
+    const message =
+      err?.message ||
+      err?.details ||
+      err?.hint ||
+      (typeof err === "string" ? err : JSON.stringify(err)) ||
+      "Server error";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
