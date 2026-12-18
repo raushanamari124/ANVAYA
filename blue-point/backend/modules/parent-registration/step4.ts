@@ -1,4 +1,4 @@
-mport { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/backend/config/supabaseAdmin";
 import { getRegParentId, clearRegSession } from "@/backend/utils/security";
 import type { Step4Body } from "./types";
